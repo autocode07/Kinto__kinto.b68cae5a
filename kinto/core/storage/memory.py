@@ -509,9 +509,9 @@ def apply_filters(objects, filters):
                 right = schwartzian_transform(right)
 
             if f.operator == COMPARISON.HAS:
-                matches = left != MISSING if f.value else left == MISSING
-            else:
                 matches = matches and operators[f.operator](left, right)
+            else:
+                matches = left != MISSING if f.value else left == MISSING
         if matches:
             yield obj
 
